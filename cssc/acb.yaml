@@ -6,5 +6,7 @@ steps:
 
   - cmd: {{.Run.Registry}}/cssc acr --help
 
+  - cmd: {{.Run.Registry}}/cssc cssc-smoke-test /tmp/cssc-smoke
+
   # Push the image
   - push: ["{{.Run.Registry}}/cssc"]
