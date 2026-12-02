@@ -24,13 +24,15 @@ The base binary embeds Go 1.26.10, whereas the separate 0.21 release archive emb
 Retaining the maintained base avoids that compiler downgrade while preserving `acr --help` and `acr cssc`.
 
 The Dockerfile installs signed Azure Linux packages without changing repository, TLS or signature policies.
-Skopeo uses the maintained Azure Linux `1.14.4-15.azl3` package, not upstream 1.24.1:
+Skopeo uses the maintained Azure Linux package, not a custom upstream build:
 upstream does not publish a Linux binary archive, and the distro package supplies compatible libraries and
 security backports without a custom source rebuild.
-Azure Linux 3.0 uses `docker-cli` (`25.0.7-6.azl3`) rather than the old `moby-cli` package.
+Azure Linux 3.0 uses `docker-cli` rather than the old `moby-cli` package.
 The image only needs a client for the external Task Docker daemon; it does not install a daemon or containerd.
-Base packages receive normal distro updates during the build. The resulting RPM inventory is `/app/rpm-packages.txt`;
-release inputs are retained at `/app/tools.lock`, and release licenses are under `/usr/share/licenses/cssc`.
+Base packages receive normal distro updates during the build. Docker CLI, jq and skopeo are installed without
+version pins so rebuilds pick up the latest packages available in the configured Azure Linux repositories.
+These distro inputs can change between builds; the resulting RPM inventory is `/app/rpm-packages.txt`.
+Release inputs are retained at `/app/tools.lock`, and release licenses are under `/usr/share/licenses/cssc`.
 The inventory and actual tool versions, not just these input pins, belong in candidate validation evidence.
 
 ## Validation
@@ -59,6 +61,9 @@ It verifies descriptor hashes/sizes, raw config identity, actual uncompressed la
 and exact ORAS copying of a manifest with nonempty fixture base/unrelated annotations.
 It records actual versions and checks the existing command help surfaces.
 `acr cssc` still requires the existing `ACR_EXPERIMENTAL_CSSC=true` opt-in.
+
+The [ACR Tasks build workflow](./acb.yaml) runs this daemon-free smoke test against the newly built image before
+pushing it. A smoke-test failure stops publication. The Python installer tests remain a separate local check.
 
 To additionally check the production local-Docker export transport, use an existing local image and a trusted daemon:
 

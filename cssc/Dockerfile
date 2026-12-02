@@ -16,9 +16,9 @@ RUN tdnf --refresh upgrade -y \
     && tdnf --refresh install -y \
         bash-5.2.15-3.azl3 \
         coreutils-9.4-7.azl3 \
-        docker-cli-25.0.7-6.azl3 \
-        jq-1.7.1-8.azl3 \
-        skopeo-1.14.4-15.azl3 \
+        docker-cli \
+        jq \
+        skopeo \
         tar gzip \
     && tdnf clean all
 COPY --from=tools /out/bin/ /usr/bin/

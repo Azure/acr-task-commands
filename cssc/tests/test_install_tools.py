@@ -152,6 +152,8 @@ class SmokeTests(unittest.TestCase):
                 print('{"Version":"boundary-fixture"}')
             elif name == "docker":
                 if args[:2] == ["image", "inspect"]:
+                    if os.getenv("FORBID_DOCKER_DAEMON"):
+                        raise SystemExit("Docker daemon access is not allowed in this smoke mode")
                     value = digest((fixture / "raw.json").read_bytes())
                     print("sha256:" + "0" * 64 if os.getenv("WRONG_IMAGE_ID") else value)
                 else:
@@ -257,6 +259,28 @@ class SmokeTests(unittest.TestCase):
             annotations = json.loads((evidence / path).read_bytes())["annotations"]
             self.assertEqual(annotations["org.opencontainers.image.base.name"], "example.invalid/original:v2")
             self.assertEqual(annotations["org.opencontainers.image.base.digest"], "sha256:" + "b" * 64)
+
+    def test_smoke_runs_without_a_docker_daemon(self):
+        self.env["FORBID_DOCKER_DAEMON"] = "1"
+        result = subprocess.run(
+            ["bash", str(ROOT / "smoke-test.sh"), str(self.work / "run")],
+            cwd=self.work,
+            env=self.env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        evidence = self.work / "run"
+        self.assertEqual(
+            (evidence / "copied-config.json").read_bytes(),
+            (evidence / "source/config.json").read_bytes(),
+        )
+        self.assertEqual(
+            (evidence / "copied-manifest.json").read_bytes(),
+            (evidence / "annotated-manifest.json").read_bytes(),
+        )
+        self.assertFalse((evidence / "daemon-image-id.txt").exists())
+        self.assertFalse((evidence / "daemon-export").exists())
 
     def test_smoke_rejects_raw_config_not_matching_docker_image_id(self):
         self.env["WRONG_IMAGE_ID"] = "1"
