@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/acr/acr-cli:0.21@sha256:7e739037a5ce52b1456a2cb89ad6d1e7e1a7c7ddc0ad39e261bc9b4c6dd93603 AS base
+FROM mcr.microsoft.com/acr/acr-cli:0.22@sha256:2f052007ea79c346adbdff3e7e02f833f2dbee34e5e833cea76a9fbf92a44605 AS base
 ARG TARGETARCH=amd64
 RUN test "$TARGETARCH" = amd64
 
