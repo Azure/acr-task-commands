@@ -10,7 +10,7 @@ Build from this directory using an available Docker daemon:
 docker build --platform linux/amd64 --tag cssc:local .
 ```
 
-The base is the digest-pinned Azure Linux 3.0 `acr-cli:0.21` image.
+The base is the digest-pinned Azure Linux 3.0 `acr-cli:0.22` image.
 [tools.lock](./tools.lock) pins official release archives and their SHA-256 checksums:
 
 - Copa 0.15.0, including single-platform Docker output, report-driven patching and OpenVEX output.
@@ -18,9 +18,9 @@ The base is the digest-pinned Azure Linux 3.0 `acr-cli:0.21` image.
 - Trivy 0.76.1.
 - Syft 1.55.0.
 
-`acr` is retained from the pinned official base. Its current `acr version` output has empty version/revision fields;
-do not replace that observation with the base tag when reporting runtime versions.
-The base binary embeds Go 1.26.10, whereas the separate 0.21 release archive embeds the older Go 1.26.0.
+`acr` is retained from the pinned official base. Its `acr version` output reports version 0.22 and revision
+`c94e6e31255f2d5ff6a142d7df07e14606512456`; report that runtime output rather than the base tag.
+The base binary embeds Go 1.26.12, whereas the separate 0.22 release archive embeds the older Go 1.26.0.
 Retaining the maintained base avoids that compiler downgrade while preserving `acr --help` and `acr cssc`.
 
 The Dockerfile installs signed Azure Linux packages without changing repository, TLS or signature policies.
