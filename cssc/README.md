@@ -14,9 +14,9 @@ The base is the digest-pinned Azure Linux 3.0 `acr-cli:0.22` image.
 [tools.lock](./tools.lock) pins official release archives and their SHA-256 checksums:
 
 - Copa 0.15.0, including single-platform Docker output, report-driven patching and OpenVEX output.
-- ORAS 1.3.6, including local OCI layout copy, manifest fetch and blob fetch.
+- ORAS 1.4.0, including local OCI layout copy, manifest fetch and blob fetch.
 - Trivy 0.76.1.
-- Syft 1.55.0.
+- Syft 1.57.2.
 
 `acr` is retained from the pinned official base. Its `acr version` output reports version 0.22 and revision
 `c94e6e31255f2d5ff6a142d7df07e14606512456`; report that runtime output rather than the base tag.
