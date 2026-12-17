@@ -13,7 +13,7 @@ docker build --platform linux/amd64 --tag cssc:local .
 The base is the digest-pinned Azure Linux 3.0 `acr-cli:0.22` image.
 [tools.lock](./tools.lock) pins official release archives and their SHA-256 checksums:
 
-- Copa 0.15.1, including single-platform Docker output, report-driven patching and OpenVEX output.
+- Copa 0.16.0, including single-platform Docker output, report-driven patching and OpenVEX output.
 - ORAS 1.4.0, including local OCI layout copy, manifest fetch and blob fetch.
 - Trivy 0.76.1.
 - Syft 1.57.2.
