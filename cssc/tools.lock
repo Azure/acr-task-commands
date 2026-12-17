@@ -1,5 +1,5 @@
 # command archive-member release-url sha256
-copa copa https://github.com/project-copacetic/copacetic/releases/download/v0.15.1/copa_0.15.1_linux_amd64.tar.gz 569efe826e1ad80fe1fb4c284cfc41cb2834f3d7dce2518263365428f30770dd
+copa copa https://github.com/project-copacetic/copacetic/releases/download/v0.16.0/copa_0.16.0_linux_amd64.tar.gz 49fcebeaf5456b7aaaf9f9d2d03d89601e87138107d6567dd1e7b19ad81fa196
 oras oras https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
 syft syft https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b
 trivy trivy https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
